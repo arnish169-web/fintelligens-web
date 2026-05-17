@@ -1,11 +1,10 @@
 "use client";
 import React from "react";
-import { CheckCircle, Zap, Shield, ArrowRight, Home, BarChart3, Search } from "lucide-react";
+import { CheckCircle, Zap, Shield, ArrowRight, Home, BarChart3, Search, Download } from "lucide-react";
 
 export default function LandingPage() {
-  const handleCheckout = () => {
-    // Vi kobler på Stripe her senere
-    alert("Sender deg til sikker betaling via Stripe...");
+  const handleDownload = () => {
+    alert("Vi jobber med å legge utvidelsen i Chrome Web Store. Inntil da kan du installere den manuelt!");
   };
 
   return (
@@ -19,16 +18,18 @@ export default function LandingPage() {
           <span className="text-2xl font-black tracking-tight text-slate-900">Fintelligens<span className="text-blue-600">.</span></span>
         </div>
         <div className="hidden md:flex gap-8 font-semibold text-slate-600">
-          <a href="#features" className="hover:text-blue-600 transition">Funksjoner</a>
-          <a href="#pricing" className="hover:text-blue-600 transition">Pris</a>
+          <a href="#features" className="hover:text-blue-600 transition">Slik fungerer det</a>
+          <a href="#about" className="hover:text-blue-600 transition">Om oss</a>
         </div>
-        <button onClick={handleCheckout} className="bg-slate-900 text-white px-6 py-2.5 rounded-xl font-bold shadow-md hover:bg-slate-800 transition">Kom i gang</button>
+        <button onClick={handleDownload} className="bg-slate-900 text-white px-6 py-2.5 rounded-xl font-bold shadow-md hover:bg-slate-800 transition flex items-center gap-2">
+          <Download size={18} /> Installer gratis
+        </button>
       </nav>
 
       {/* Hero Seksjon */}
       <main className="max-w-6xl mx-auto pt-24 pb-20 px-6 text-center">
-        <div className="inline-flex items-center gap-2 bg-blue-50 text-blue-700 px-4 py-2 rounded-full text-sm font-bold mb-8 animate-bounce">
-          <Zap size={16} /> Nyhet: AI-drevet budstrategi er her
+        <div className="inline-flex items-center gap-2 bg-blue-50 text-blue-700 px-4 py-2 rounded-full text-sm font-bold mb-8">
+          <Zap size={16} /> Nå 100% gratis for alle boligkjøpere
         </div>
         
         <h1 className="text-6xl md:text-7xl font-black leading-[1.1] mb-8 tracking-tight">
@@ -37,49 +38,37 @@ export default function LandingPage() {
         </h1>
         
         <p className="text-xl text-slate-600 mb-12 max-w-2xl mx-auto leading-relaxed">
-          Fintelligens er din personlige rådgiver som analyserer Finn-annonser på sekunder. Finn skjulte feil, beregn markedspris og vinn budrunden.
+          Fintelligens er din personlige boligekspert rett i nettleseren. Vi analyserer Finn-annonser på sekunder, finner skjulte feil og gir deg naboens salgspriser.
         </p>
         
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-24">
-          <button onClick={handleCheckout} className="w-full sm:w-auto bg-blue-600 text-white px-10 py-5 rounded-2xl font-black text-xl shadow-[0_20px_50px_rgba(37,99,235,0.3)] hover:scale-105 hover:bg-blue-700 transition-all flex items-center justify-center gap-3">
-            Bli Premium-medlem <ArrowRight size={22} />
+          <button onClick={handleDownload} className="w-full sm:w-auto bg-blue-600 text-white px-10 py-5 rounded-2xl font-black text-xl shadow-[0_20px_50px_rgba(37,99,235,0.3)] hover:scale-105 hover:bg-blue-700 transition-all flex items-center justify-center gap-3">
+            Hent Chrome-utvidelse <ArrowRight size={22} />
           </button>
-          <button className="w-full sm:w-auto bg-white text-slate-900 border-2 border-slate-200 px-10 py-5 rounded-2xl font-bold text-xl hover:bg-slate-50 transition-all">
-            Last ned utvidelse
-          </button>
-        </div>
-
-        {/* Bilde-mockup av utvidelsen */}
-        <div className="relative max-w-5xl mx-auto mb-32">
-          <div className="absolute -inset-4 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-[3rem] blur-3xl opacity-20"></div>
-          <div className="relative bg-white border border-slate-200 rounded-[2rem] shadow-2xl overflow-hidden aspect-[16/9] flex items-center justify-center text-slate-400 font-medium">
-             [ Her legger vi inn et skjermbilde av utvidelsen på Finn.no ]
-          </div>
         </div>
 
         {/* Funksjoner */}
-        <div id="features" className="grid md:grid-cols-3 gap-8 text-left">
+        <div id="features" className="grid md:grid-cols-3 gap-8 text-left border-t border-slate-200 pt-20">
           <Feature 
             icon={<BarChart3 className="text-blue-600" size={32} />} 
-            title="Pris-estimering" 
-            desc="Vi sammenligner boligen med nylige salg i samme gate via Kartverket-data." 
+            title="Markedspris-estimat" 
+            desc="Vi analyserer annonseteksten og historiske data for å gi deg en realistisk salgspris." 
           />
           <Feature 
             icon={<Shield className="text-rose-500" size={32} />} 
-            title="Risiko-deteksjon" 
-            desc="AI-en skanner tilstandsrapporten for røde flagg som fukt, setninger og store vedlikeholdsbehov." 
+            title="Automatisk risiko-sjekk" 
+            desc="Vår AI oppdager setningsskader, fuktproblemer og manglende dokumentasjon umiddelbart." 
           />
           <Feature 
             icon={<Home className="text-emerald-500" size={32} />} 
-            title="Bud-strategi" 
-            desc="Få en ferdig plan for hvordan du skal opptre i budrunden for å få boligen billigst mulig." 
+            title="Smarte budtips" 
+            desc="Få konkrete råd om hvordan du bør opptre i budrunden for å spare hundretusener." 
           />
         </div>
       </main>
 
-      {/* Footer */}
-      <footer className="border-t border-slate-200 py-12 text-center text-slate-500 font-medium">
-        <p>© 2024 Fintelligens AI. Ikke en erstatning for juridisk rådgivning.</p>
+      <footer className="border-t border-slate-200 py-12 text-center text-slate-500 font-medium bg-white">
+        <p>© 2024 Fintelligens AI. Laget for å gjøre boligmarkedet mer rettferdig.</p>
       </footer>
     </div>
   );
